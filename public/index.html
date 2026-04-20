@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Segura — Inicio</title>
+  <link rel="stylesheet" href="/css/estilos.css" />
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: .5rem; }
+    .hero p  { font-size: 1.1rem; opacity: .85; margin-bottom: 2.5rem; max-width: 520px; }
+    .portals { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .portal-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      width: 220px;
+      text-decoration: none;
+      color: #fff;
+      transition: background .2s, transform .15s;
+    }
+    .portal-card:hover { background: rgba(255,255,255,.2); transform: translateY(-4px); }
+    .portal-card .pi   { font-size: 2.5rem; margin-bottom: .6rem; }
+    .portal-card h2    { font-size: 1.1rem; margin-bottom: .3rem; }
+    .portal-card span  { font-size: .8rem; opacity: .75; }
+    .badge-new {
+      display: inline-block;
+      background: #f59e0b;
+      color: #000;
+      font-size: .65rem;
+      font-weight: 700;
+      border-radius: 99px;
+      padding: .1rem .45rem;
+      margin-left: .4rem;
+      vertical-align: middle;
+    }
+    .api-info {
+      margin-top: 2rem;
+      background: rgba(0,0,0,.3);
+      border-radius: 8px;
+      padding: .6rem 1.2rem;
+      font-size: .85rem;
+      opacity: .8;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div style="font-size:3.5rem;margin-bottom:.5rem">🏥</div>
+    <h1>Clínica Segura</h1>
+    <p>Sistema de gestión clínica con seguridad en bases de datos.<br>
+       Universidad Amerike — Seguridad en Bases de Datos.</p>
+
+    <div class="portals">
+      <a href="/portal-medico.html" class="portal-card">
+        <div class="pi">👨‍⚕️</div>
+        <h2>Portal Médico</h2>
+        <span>Expedientes, consultas y citas</span>
+      </a>
+      <a href="/portal-recepcion.html" class="portal-card">
+        <div class="pi">🗂️</div>
+        <h2>Recepción</h2>
+        <span>Registro de pacientes y citas</span>
+      </a>
+    </div>
+
+    <div class="api-info">
+      API REST disponible en <strong>/api</strong> &nbsp;·&nbsp;
+      <a href="/api/health" style="color:#93c5fd">/api/health</a>
+    </div>
+  </div>
+</body>
+</html>

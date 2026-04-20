@@ -24,15 +24,16 @@ INSERT IGNORE INTO roles (nombre) VALUES ('admin'), ('medico'), ('recepcionista'
 -- Tabla de Usuarios (autenticación)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS usuarios (
-  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nombre        VARCHAR(100)  NOT NULL,
-  apellidos     VARCHAR(100)  NOT NULL,
-  email         VARCHAR(150)  NOT NULL UNIQUE,
-  password_hash VARCHAR(255)  NOT NULL,
-  rol_id        INT UNSIGNED  NOT NULL,
-  activo        TINYINT(1)    NOT NULL DEFAULT 1,
-  creado_en     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  actualizado_en TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre_usuario  VARCHAR(50)   NOT NULL UNIQUE,
+  nombre          VARCHAR(100)  NOT NULL,
+  apellidos       VARCHAR(100)  NOT NULL,
+  email           VARCHAR(150)  NOT NULL UNIQUE,
+  password_hash   VARCHAR(255)  NOT NULL,
+  rol_id          INT UNSIGNED  NOT NULL,
+  activo          TINYINT(1)    NOT NULL DEFAULT 1,
+  creado_en       TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_usuarios_rol FOREIGN KEY (rol_id) REFERENCES roles (id)
 );
 

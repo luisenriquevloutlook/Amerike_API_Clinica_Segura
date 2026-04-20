@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Recepción — Clínica Segura</title>
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="brand">🏥 Clínica <span>Segura</span></span>
+  <span class="nav-user" id="nav-user"></span>
+</nav>
+
+<!-- LOGIN -->
+<section id="login-section">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="icon">🗂️</span>
+        <h1>Portal de Recepción</h1>
+        <p>Accede para registrar pacientes, gestionar citas y más.</p>
+      </div>
+
+      <div id="login-error" class="alert alert-error section-hidden"></div>
+
+      <form id="login-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="input-usuario">Usuario</label>
+          <input id="input-usuario" type="text" placeholder="ej. recep_demo"
+                 required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="input-password">Contraseña</label>
+          <input id="input-password" type="password" placeholder="••••••••"
+                 required autocomplete="current-password" />
+        </div>
+        <button id="login-btn" class="btn btn-primary" type="submit">Iniciar sesión</button>
+      </form>
+
+      <p style="text-align:center;margin-top:1.2rem;font-size:.8rem;color:var(--texto-sub)">
+        ¿Eres médico?
+        <a href="/portal-medico.html" style="color:var(--azul)">Ir al portal médico</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard-section" class="section-hidden">
+  <div class="container">
+
+    <div class="card">
+      <div class="card-title">Recepción</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Usuario</label><span id="info-usuario">—</span>
+        </div>
+        <div class="info-item">
+          <label>Nombre</label><span id="info-nombre">—</span>
+        </div>
+        <div class="info-item">
+          <label>Rol</label><span id="info-rol">—</span>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <button id="btn-logout" class="btn btn-danger btn-sm">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Citas de hoy</div>
+      <div id="citas-loader" class="loader">
+        <div class="spinner"></div> Cargando citas…
+      </div>
+      <p id="citas-empty" class="section-hidden"
+         style="color:var(--texto-sub);text-align:center;padding:1.5rem">
+        No hay citas registradas.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha y hora</th>
+              <th>Paciente</th>
+              <th>Médico</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="citas-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <footer class="footer">
+    Clínica Segura · Materia: Seguridad en Bases de Datos · Universidad Amerike
+  </footer>
+</section>
+
+<script src="/js/portal-recepcion.js"></script>
+</body>
+</html>

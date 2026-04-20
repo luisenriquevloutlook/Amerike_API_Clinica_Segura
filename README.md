@@ -42,12 +42,37 @@ npm install
 cp .env.example .env
 # Editar .env con tus credenciales de MySQL y secretos
 
-# 4. Crear la base de datos
+# 4. Crear la base de datos y cargar datos de demo
 mysql -u root -p < database/schema.sql
+mysql -u root -p < database/seeds.sql
 
 # 5. Iniciar en modo desarrollo
 npm run dev
 ```
+
+> **Base de datos existente sin `nombre_usuario`:** si ya corriste el schema anterior, aplica primero:
+> `mysql -u root -p < database/migrations/001_add_nombre_usuario.sql`
+
+---
+
+## Portales Web
+
+El servidor incluye portales web accesibles desde el mismo URL:
+
+| Portal | URL | Credenciales de demo |
+|---|---|---|
+| 🏠 Inicio | `http://localhost:3000/` | — |
+| 👨‍⚕️ Portal Médico | `http://localhost:3000/portal-medico.html` | `dr_demo` / `Clinica2024!` |
+| 🗂️ Recepción | `http://localhost:3000/portal-recepcion.html` | `recep_demo` / `Recep2024!` |
+
+**Usuarios de demo cargados por `seeds.sql`:**
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin_demo` | `Admin2024!` | Administrador |
+| `dr_demo` | `Clinica2024!` | Médico (Medicina General) |
+| `dr_lopez` | `Clinica2024!` | Médico (Pediatría) |
+| `recep_demo` | `Recep2024!` | Recepcionista |
 
 ---
 
@@ -76,7 +101,7 @@ JWT_EXPIRES_IN=8h
 | Método | Ruta | Descripción | Auth |
 |---|---|---|---|
 | POST | `/api/auth/registro` | Registrar nuevo usuario | No |
-| POST | `/api/auth/login` | Iniciar sesión (devuelve JWT) | No |
+| POST | `/api/auth/login` | Iniciar sesión (acepta `usuario` o `email` + contraseña) | No |
 | GET | `/api/auth/perfil` | Ver perfil propio | Sí |
 
 ### Pacientes (`/api/pacientes`)

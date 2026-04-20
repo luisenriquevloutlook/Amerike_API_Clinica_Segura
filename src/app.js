@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -16,7 +17,20 @@ const app = express();
 // ------------------------------------------------------------------
 // Security middlewares
 // ------------------------------------------------------------------
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],  // allow inline styles for portal UI
+      imgSrc: ["'self'", 'data:'],
+      connectSrc: ["'self'"],
+      fontSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'self'"],
+    },
+  },
+}));
 
 app.use(cors({
   origin: process.env.CORS_ORIGIN || '*',
@@ -24,19 +38,23 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Global rate limiter (100 req / 15 min per IP)
+const isTest = process.env.NODE_ENV === 'test';
+
+// Global rate limiter (100 req / 15 min per IP) — skipped in test environment
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: () => isTest,
   message: { error: 'Demasiadas solicitudes, intente de nuevo más tarde' },
 }));
 
-// Stricter rate limiter for auth endpoints (10 req / 15 min per IP)
+// Stricter rate limiter for auth endpoints (10 req / 15 min per IP) — skipped in test
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
+  skip: () => isTest,
   message: { error: 'Demasiados intentos de autenticación, intente más tarde' },
 });
 
@@ -47,7 +65,12 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: false }));
 
 // ------------------------------------------------------------------
-// Routes
+// Static portal files
+// ------------------------------------------------------------------
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// ------------------------------------------------------------------
+// API Routes
 // ------------------------------------------------------------------
 app.get('/api/health', (req, res) => res.json({ status: 'ok', servicio: 'Clínica Segura API' }));
 
@@ -78,6 +101,7 @@ if (require.main === module) {
   const PORT = parseInt(process.env.PORT, 10) || 3000;
   app.listen(PORT, () => {
     console.log(`✅ Clínica Segura API corriendo en http://localhost:${PORT}`);
+    console.log(`   Portal:   http://localhost:${PORT}/index.html`);
     console.log(`   Ambiente: ${process.env.NODE_ENV || 'development'}`);
   });
 }
